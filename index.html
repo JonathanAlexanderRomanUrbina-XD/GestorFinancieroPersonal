@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controla+ | Gestor Financiero Personal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #f0f0f0;
+        }
+
+        .features {
+            background: white;
+            padding: 80px 20px;
+            border-radius: 30px 30px 0 0;
+            margin-top: 60px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #667eea;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .tech-stack h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #667eea;
+        }
+
+        .tech-items {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 20px 35px;
+            border-radius: 15px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: scale(1.1);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .features h2 {
+                font-size: 2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Controla+</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Tu gestor financiero sencillo y rápido</h1>
+            <p>Controla+ es una herramienta desarrollada en Java que te permite administrar<br>ingresos y gastos de forma práctica y organizada.</p>
+            
+            <!-- 👇 COLOCA TU LINK DE DESCARGA AQUÍ 👇 -->
+            <a href="https://drive.google.com/file/d/1zKStRIO_WWM0aq6aYIWspSfEh9Vqoa0E/view" class="download-btn">📥 Descargar Controla+</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>Características principales</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Control de Ingresos y Gastos</h3>
+                    <p>Registra todos tus movimientos financieros de manera rápida y sencilla. Mantén un historial completo de tu actividad económica.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Interfaz Intuitiva</h3>
+                    <p>Diseño simple y fácil de usar. Registra y consulta tus movimientos financieros sin complicaciones.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Datos Locales</h3>
+                    <p>Toda tu información se almacena de forma local en tu propia base de datos. Privacidad y control total.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Fácil de Ejecutar</h3>
+                    <p>Descarga el proyecto, ábrelo en IntelliJ IDEA y ejecuta sin configuraciones complicadas. Todo listo para usar.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Extensible</h3>
+                    <p>Estructura clara y modular que facilita agregar nuevas funcionalidades o realizar mejoras según tus necesidades.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Base de Datos Incluida</h3>
+                    <p>Incluye archivo SQL para crear la base de datos. Todo lo necesario para comenzar desde el primer momento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack">
+        <div class="container">
+            <h2>Tecnologías utilizadas</h2>
+            <div class="tech-items">
+                <div class="tech-item">☕ Java</div>
+                <div class="tech-item">🔨 Maven</div>
+                <div class="tech-item">💡 IntelliJ IDEA</div>
+                <div class="tech-item">🗄️ SQL Database</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Listo para tomar el control?</h2>
+            <p>Descarga el proyecto completo, ábrelo en IntelliJ y empieza a gestionar<br>tus finanzas con un sistema fácil de entender y listo para mejorar.</p>
+            
+            <!-- 👇 COLOCA TU LINK DE DESCARGA AQUÍ 👇 -->
+            <a href="https://drive.google.com/file/d/1zKStRIO_WWM0aq6aYIWspSfEh9Vqoa0E/view" class="download-btn">📥 Descargar Proyecto ZIP</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Controla+</h3>
+                <p>Sistema de gestión financiera personal</p>
+                <p>Desarrollado con Java + Maven</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Controla+. Proyecto de código abierto para uso personal y educativo.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
